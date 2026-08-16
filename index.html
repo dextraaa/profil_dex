@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Zaky Dextra Daufa — Portofolio</title>
+<meta name="description" content="Portofolio Zaky Dextra Daufa, mahasiswa Sistem Informasi UPN Veteran Jawa Timur — pengembangan web, UI/UX, dan analisis data." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%230A0E17'/%3E%3Ctext x='50' y='68' font-size='60' font-family='monospace' fill='%23E8A33D' text-anchor='middle'%3E%3E%3C/text%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet" />
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#0A0E17;
+    --bg-soft:#0D1220;
+    --surface:#131B2C;
+    --surface-2:#1A2438;
+    --border:#26314A;
+    --text:#ECEFF6;
+    --text-dim:#8D97AF;
+    --accent:#E8A33D;
+    --accent-soft:rgba(232,163,61,.14);
+    --accent-2:#5B8DEF;
+    --ok:#33D17A;
+    --radius:14px;
+    --font-display:'Space Grotesk',sans-serif;
+    --font-body:'Inter',sans-serif;
+    --font-mono:'JetBrains Mono',monospace;
+  }
+  body.light-mode{
+    --bg:#F1F3F8;
+    --bg-soft:#E9EDF5;
+    --surface:#FFFFFF;
+    --surface-2:#F4F6FB;
+    --border:#DCE2EE;
+    --text:#10131A;
+    --text-dim:#55607A;
+    --accent:#C9861B;
+    --accent-soft:rgba(201,134,27,.12);
+    --accent-2:#3D63C9;
+    --ok:#1E9E5F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font-body);
+    background:var(--bg);
+    color:var(--text);
+    overflow-x:hidden;
+    transition:background .35s ease,color .35s ease;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px}
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:13px;
+    color:var(--accent);
+    letter-spacing:.04em;
+    display:flex;align-items:center;gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--accent)}
+  h1,h2,h3{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em}
+  h2{font-size:clamp(28px,4vw,38px);margin-bottom:10px}
+  .section-sub{color:var(--text-dim);max-width:560px;margin-bottom:48px;line-height:1.6}
+  section{padding:110px 0 40px}
+  section:first-of-type{padding-top:150px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;top:0;left:0;width:100%;z-index:999;
+    background:var(--bg-soft);
+    background:color-mix(in srgb, var(--bg) 82%, transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:1120px;margin:0 auto;padding:16px 32px;
+    display:flex;align-items:center;justify-content:space-between;gap:20px;
+  }
+  .logo{
+    font-family:var(--font-mono);font-weight:600;font-size:17px;color:var(--text);
+    display:flex;align-items:center;gap:6px;text-decoration:none;flex-shrink:0;
+  }
+  .logo span{color:var(--accent)}
+  .nav-links{list-style:none;display:flex;gap:34px}
+  .nav-links a{
+    text-decoration:none;color:var(--text-dim);font-size:14.5px;font-weight:500;
+    transition:color .2s;
+  }
+  .nav-links a:hover{color:var(--text)}
+  .nav-right{display:flex;align-items:center;gap:10px}
+  .icon-btn{
+    cursor:pointer;background:none;border:1px solid var(--border);color:var(--text);
+    width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-mono);font-size:12px;font-weight:600;transition:border-color .2s,color .2s;
+  }
+  .icon-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .burger{display:none;cursor:pointer;flex-direction:column;gap:5px;width:36px;height:36px;align-items:center;justify-content:center;background:none;border:1px solid var(--border);border-radius:9px}
+  .burger span{width:16px;height:2px;background:var(--text)}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding-top:90px;overflow:hidden;
+  }
+  .hero-grid{position:absolute;inset:0;z-index:0;opacity:.55}
+  .hero-grid svg{width:100%;height:100%}
+  .hero-fade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 30%, transparent 0%, var(--bg) 78%);z-index:1;pointer-events:none}
+  .hero-inner{
+    position:relative;z-index:2;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;width:100%;
+  }
+  .terminal{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
+  }
+  .term-bar{
+    display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--border);
+    background:var(--surface-2);
+  }
+  .term-dot{width:10px;height:10px;border-radius:50%}
+  .term-bar .term-dot:nth-child(1){background:#FF5F57}
+  .term-bar .term-dot:nth-child(2){background:#FEBC2E}
+  .term-bar .term-dot:nth-child(3){background:#28C840}
+  .term-path{
+    margin-left:8px;font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);
+  }
+  .term-body{padding:26px 26px 30px;font-family:var(--font-mono);font-size:15px;line-height:1.85;min-height:230px}
+  .term-line{color:var(--text-dim)}
+  .term-prompt{color:var(--accent)}
+  .term-out{color:var(--text);font-weight:500}
+  .term-role{color:var(--text-dim)}
+  .term-status{color:var(--ok)}
+  .cursor{display:inline-block;width:8px;height:16px;background:var(--accent);margin-left:2px;vertical-align:middle;animation:blink 1s step-end infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero-cta{display:flex;gap:14px;margin-top:26px;flex-wrap:wrap}
+  .btn{
+    font-family:var(--font-body);font-weight:600;font-size:14.5px;padding:12px 22px;border-radius:10px;
+    text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .2s,opacity .2s;
+    display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:#161005}
+  .btn-ghost{border-color:var(--border);color:var(--text)}
+  .btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+
+  .photo-card{display:flex;flex-direction:column;align-items:center;gap:16px}
+  .photo-frame{
+    position:relative;width:100%;max-width:300px;border-radius:20px;overflow:hidden;
+    border:1px solid var(--border);box-shadow:0 30px 60px -25px rgba(0,0,0,.55);
+  }
+  .photo-frame img{width:100%;aspect-ratio:1/1;object-fit:cover;object-position:top center}
+  .status-chip{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text);
+    background:var(--surface);border:1px solid var(--border);padding:8px 14px;border-radius:999px;
+    display:flex;align-items:center;gap:8px;
+  }
+  .status-chip .dot{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 3px var(--accent-soft)}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+  .about-text p{color:var(--text-dim);line-height:1.85;font-size:15.5px;margin-bottom:22px}
+  .badges{display:flex;gap:10px;flex-wrap:wrap}
+  .badge{
+    font-family:var(--font-mono);font-size:12.5px;border:1px solid var(--border);color:var(--text-dim);
+    padding:7px 13px;border-radius:999px;
+  }
+  .about-visual{
+    border-radius:18px;overflow:hidden;border:1px solid var(--border);position:relative;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,.5);
+  }
+  .about-visual img{width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+  .about-visual::after{
+    content:'';position:absolute;inset:0;
+    background:linear-gradient(160deg,rgba(232,163,61,.16),transparent 55%);
+  }
+
+  /* ---------- SERVICES ---------- */
+  .services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .service-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    padding:28px;transition:border-color .25s,transform .25s;
+  }
+  .service-card:hover{border-color:var(--accent);transform:translateY(-4px)}
+  .service-icon{
+    width:44px;height:44px;border-radius:10px;background:var(--accent-soft);color:var(--accent);
+    display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:18px;
+  }
+  .service-card h3{font-size:17px;margin-bottom:10px}
+  .service-card p{color:var(--text-dim);font-size:14.5px;line-height:1.7}
+
+  /* ---------- PROJECTS ---------- */
+  .work-header{position:relative;border-radius:20px;overflow:hidden;margin-bottom:48px;border:1px solid var(--border)}
+  .work-header-bg{position:absolute;inset:0}
+  .work-header-bg img{width:100%;height:100%;object-fit:cover;opacity:.22}
+  .work-header-overlay{
+    position:absolute;inset:0;
+    background:linear-gradient(100deg,var(--bg) 30%,transparent 90%);
+  }
+  .work-header-inner{position:relative;padding:44px 40px}
+  .work-header .eyebrow,.work-header .section-sub{margin-bottom:0}
+  .work-header h2{margin-bottom:10px}
+
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+  .project-card{
+    background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;transition:border-color .25s,transform .25s;
+  }
+  .project-card:hover{border-color:var(--accent-2);transform:translateY(-4px)}
+  .project-body{padding:22px 22px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
+  .project-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+  .project-title{font-family:var(--font-display);font-size:16.5px;font-weight:600;line-height:1.35}
+  .status-pill{
+    font-family:var(--font-mono);font-size:11px;white-space:nowrap;color:var(--ok);
+    background:rgba(51,209,122,.12);border:1px solid rgba(51,209,122,.3);padding:4px 10px;border-radius:999px;
+  }
+  .project-desc{color:var(--text-dim);font-size:14px;line-height:1.7;flex:1}
+  .tag-row{display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-family:var(--font-mono);font-size:11.5px;color:var(--accent-2);background:rgba(91,141,239,.1);border:1px solid rgba(91,141,239,.25);padding:4px 10px;border-radius:6px}
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px}
+  .contact-side p{color:var(--text-dim);line-height:1.8;margin-bottom:26px}
+  .social-row{display:flex;gap:12px}
+  .social-row a{
+    width:42px;height:42px;border-radius:10px;border:1px solid var(--border);
+    display:flex;align-items:center;justify-content:center;text-decoration:none;color:var(--text);
+    transition:border-color .2s,color .2s;
+  }
+  .social-row a:hover{border-color:var(--accent);color:var(--accent)}
+  form{display:flex;flex-direction:column;gap:16px}
+  .field label{
+    font-family:var(--font-mono);font-size:12.5px;color:var(--text-dim);display:block;margin-bottom:8px;
+  }
+  .field input,.field textarea{
+    width:100%;background:var(--surface);border:1px solid var(--border);border-radius:10px;
+    padding:12px 14px;font-family:var(--font-body);font-size:14.5px;color:var(--text);resize:vertical;
+  }
+  .field input:focus,.field textarea:focus{outline:2px solid var(--accent);border-color:transparent}
+  .notif{font-size:13.5px;font-weight:600;color:var(--ok)}
+  .notif.error{color:#FF6B6B}
+
+  footer{border-top:1px solid var(--border);padding:34px 0;margin-top:60px}
+  .footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+  .footer-inner p{color:var(--text-dim);font-size:13.5px;font-family:var(--font-mono)}
+
+  .float-btn{
+    position:fixed;bottom:22px;z-index:900;width:46px;height:46px;border-radius:50%;
+    background:var(--surface);border:1px solid var(--border);color:var(--text);
+    display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:16px;
+    box-shadow:0 10px 25px -10px rgba(0,0,0,.5);transition:opacity .25s,transform .2s,border-color .2s;
+  }
+  .float-btn:hover{border-color:var(--accent);color:var(--accent)}
+  #musicToggle{right:22px}
+  #backToTop{right:22px;bottom:80px;opacity:0;pointer-events:none;transform:translateY(8px)}
+  #backToTop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    .cursor{animation:none}
+    *{transition:none !important}
+  }
+
+  @media (max-width:900px){
+    .hero-inner{grid-template-columns:1fr;gap:40px}
+    .photo-card{order:-1}
+    .photo-frame{max-width:220px}
+    .about-grid{grid-template-columns:1fr}
+    .about-visual{order:-1;height:260px}
+    .services-grid{grid-template-columns:1fr}
+    .projects-grid{grid-template-columns:1fr}
+    .contact-grid{grid-template-columns:1fr;gap:36px}
+  }
+  @media (max-width:640px){
+    .wrap{padding:0 20px}
+    .nav-inner{padding:14px 20px}
+    .nav-links{
+      position:absolute;top:100%;left:0;width:100%;flex-direction:column;
+      background:var(--bg);border-bottom:1px solid var(--border);padding:16px 20px;gap:16px;display:none;
+    }
+    nav.open .nav-links{display:flex}
+    .burger{display:flex}
+    section{padding:90px 0 30px}
+    .term-body{font-size:13.5px;padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<nav id="siteNav">
+  <div class="nav-inner">
+    <a href="#top" class="logo">&gt;<span>_</span>dextra</a>
+    <ul class="nav-links">
+      <li><a href="#about" data-i18n="nav_about">Tentang</a></li>
+      <li><a href="#services" data-i18n="nav_services">Layanan</a></li>
+      <li><a href="#work" data-i18n="nav_work">Proyek</a></li>
+      <li><a href="#contact" data-i18n="nav_contact">Kontak</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="icon-btn" id="langToggle" aria-label="Toggle language">ID</button>
+      <button class="icon-btn" id="modeToggle" aria-label="Toggle dark/light mode"><i class="fa-solid fa-moon"></i></button>
+      <button class="burger" id="burgerBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="hero-grid" aria-hidden="true">
+    <svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice">
+      <defs>
+        <pattern id="dotgrid" width="40" height="40" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.4" fill="var(--border)"></circle>
+        </pattern>
+      </defs>
+      <rect width="800" height="600" fill="url(#dotgrid)"></rect>
+      <g stroke="var(--accent)" stroke-width="1" opacity="0.35">
+        <line x1="80" y1="120" x2="240" y2="200"></line>
+        <line x1="240" y1="200" x2="220" y2="360"></line>
+        <line x1="240" y1="200" x2="420" y2="150"></line>
+        <line x1="600" y1="420" x2="460" y2="340"></line>
+        <line x1="460" y1="340" x2="420" y2="150"></line>
+      </g>
+      <g fill="var(--accent)">
+        <circle cx="80" cy="120" r="3.5"></circle>
+        <circle cx="240" cy="200" r="3.5"></circle>
+        <circle cx="220" cy="360" r="3.5"></circle>
+        <circle cx="420" cy="150" r="3.5"></circle>
+        <circle cx="600" cy="420" r="3.5"></circle>
+        <circle cx="460" cy="340" r="3.5"></circle>
+      </g>
+    </svg>
+  </div>
+  <div class="hero-fade" aria-hidden="true"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-text" data-aos="fade-up">
+      <div class="terminal">
+        <div class="term-bar">
+          <span class="term-dot"></span><span class="term-dot"></span><span class="term-dot"></span>
+          <span class="term-path">dextra@portfolio: ~</span>
+        </div>
+        <div class="term-body" id="termBody"></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary" data-i18n="hero_cta_work">Lihat Proyek</a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero_cta_contact">Hubungi Saya</a>
+      </div>
+    </div>
+    <div class="photo-card" data-aos="fade-up" data-aos-delay="150">
+      <div class="photo-frame">
+        <img src="images/profil.jpeg" alt="Foto Zaky Dextra Daufa" />
+      </div>
+      <div class="status-chip"><span class="dot"></span><span data-i18n="status_chip">Tersedia untuk kolaborasi</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-text" data-aos="fade-right">
+      <div class="eyebrow" data-i18n="about_eyebrow">Tentang</div>
+      <h2 data-i18n="about_title">Kenalan lebih dekat</h2>
+      <p data-i18n="about_p1">Saya Zaky Dextra Daufa, mahasiswa Sistem Informasi di UPN &quot;Veteran&quot; Jawa Timur dengan minat pada pengembangan web dan riset pengalaman pengguna (UX). Bagi saya, sistem yang baik lahir dari pertemuan antara kode yang rapi dan pemahaman mendalam terhadap penggunanya.</p>
+      <p data-i18n="about_p2">Mulai dari merancang antarmuka, membangun backend, hingga menerjemahkan data menjadi keputusan — saat ini saya aktif mengerjakan proyek kuliah, riset, dan magang yang mempertemukan ketiga hal tersebut. Terbuka untuk diskusi, kolaborasi, maupun peluang magang.</p>
+      <div class="badges">
+        <span class="badge" data-i18n="badge_1">UI/UX Design</span>
+        <span class="badge" data-i18n="badge_2">Web Development</span>
+        <span class="badge" data-i18n="badge_3">Data Analysis</span>
+      </div>
+    </div>
+    <div class="about-visual" data-aos="fade-left">
+      <img src="images/about.jpeg" alt="Ilustrasi seorang developer bekerja dengan beberapa layar monitor" />
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <div class="wrap">
+    <div class="eyebrow" data-i18n="services_eyebrow">Layanan</div>
+    <h2 data-i18n="services_title">Yang bisa saya bantu</h2>
+    <p class="section-sub" data-i18n="services_sub">Kombinasi kemampuan teknis dan riset yang saya kembangkan lewat kuliah, proyek kelompok, dan magang.</p>
+    <div class="services-grid">
+      <div class="service-card" data-aos="fade-up">
+        <div class="service-icon"><i class="fa-solid fa-code"></i></div>
+        <h3 data-i18n="service_1_title">Pengembangan Web</h3>
+        <p data-i18n="service_1_desc">Membangun aplikasi web dari front-end hingga back-end menggunakan HTML, CSS, JavaScript, PHP, Laravel, dan MySQL.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon"><i class="fa-solid fa-swatchbook"></i></div>
+        <h3 data-i18n="service_2_title">Desain &amp; Evaluasi UI/UX</h3>
+        <p data-i18n="service_2_desc">Merancang antarmuka yang berpusat pada pengguna dan mengevaluasinya melalui metode User-Centered Design serta UEQ.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon"><i class="fa-solid fa-chart-line"></i></div>
+        <h3 data-i18n="service_3_title">Analisis &amp; Visualisasi Data</h3>
+        <p data-i18n="service_3_desc">Mengolah data menjadi wawasan lewat Python, Scikit-learn, dan dashboard interaktif di Tableau.</p>
+      </div>
+      <div class="service-card" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <h3 data-i18n="service_4_title">Riset &amp; Dokumentasi Teknis</h3>
+        <p data-i18n="service_4_desc">Menyusun laporan riset dan dokumentasi teknis yang terstruktur, termasuk kajian pustaka bereferensi jurnal SINTA.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="work-header" data-aos="fade-up">
+      <div class="work-header-bg"><img src="images/work1.jpg" alt="" /></div>
+      <div class="work-header-overlay"></div>
+      <div class="work-header-inner">
+        <div class="eyebrow" data-i18n="work_eyebrow">Proyek</div>
+        <h2 data-i18n="work_title">Proyek terpilih</h2>
+        <p class="section-sub" data-i18n="work_sub">Sebagian proyek akademik dan riset yang pernah saya kerjakan, dari sistem informasi sampai riset UX.</p>
+      </div>
+    </div>
+
+    <div class="projects-grid">
+      <div class="project-card" data-aos="fade-up">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title" data-i18n="proj_1_title">Sistem Informasi Manajemen Ekstrakurikuler</div>
+            <span class="status-pill" data-i18n="status_done">Selesai</span>
+          </div>
+          <p class="project-desc" data-i18n="proj_1_desc">Laporan praktik kerja lapangan (PKL) di SMKN 1 Surabaya — sistem berbasis web untuk mengelola kegiatan ekstrakurikuler sekolah.</p>
+          <div class="tag-row"><span class="tag">Laravel</span><span class="tag">MySQL</span><span class="tag">PHP</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title" data-i18n="proj_2_title">Prediksi Customer Churn Layanan Pesan-Antar</div>
+            <span class="status-pill" data-i18n="status_done">Selesai</span>
+          </div>
+          <p class="project-desc" data-i18n="proj_2_desc">Proyek kelompok mata kuliah CRM — membangun model prediksi pelanggan berhenti berlangganan dan mempresentasikannya dalam 13 slide.</p>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Scikit-learn</span><span class="tag">Streamlit</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title" data-i18n="proj_3_title">Evaluasi UI/UX Aplikasi Aqua Monitor</div>
+            <span class="status-pill" data-i18n="status_done">Selesai</span>
+          </div>
+          <p class="project-desc" data-i18n="proj_3_desc">Evaluasi pengalaman pengguna aplikasi pemantau kualitas air menggunakan metodologi User-Centered Design dan User Experience Questionnaire (UEQ).</p>
+          <div class="tag-row"><span class="tag">UCD</span><span class="tag">UEQ</span><span class="tag">Figma</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up" data-aos-delay="80">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title" data-i18n="proj_4_title">Redesain UI Website Desa Gembongan</div>
+            <span class="status-pill" data-i18n="status_sitasi">Dipresentasikan di SITASI 2026</span>
+          </div>
+          <p class="project-desc" data-i18n="proj_4_desc">Riset redesain antarmuka website desa dengan metode Design Thinking, membandingkan skor UEQ sebelum dan sesudah pada enam dimensi.</p>
+          <div class="tag-row"><span class="tag">Design Thinking</span><span class="tag">UEQ</span><span class="tag">Riset</span></div>
+        </div>
+      </div>
+      <div class="project-card" data-aos="fade-up">
+        <div class="project-body">
+          <div class="project-top">
+            <div class="project-title" data-i18n="proj_5_title">Laporan Visualisasi Data</div>
+            <span class="status-pill" data-i18n="status_done">Selesai</span>
+          </div>
+          <p class="project-desc" data-i18n="proj_5_desc">Laporan terstruktur berbasis SCR Framework dengan dashboard interaktif menggunakan Tableau Public.</p>
+          <div class="tag-row"><span class="tag">Tableau</span><span class="tag">SCR Framework</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact-grid">
+    <div class="contact-side" data-aos="fade-right">
+      <div class="eyebrow" data-i18n="contact_eyebrow">Kontak</div>
+      <h2 data-i18n="contact_title">Mari terhubung</h2>
+      <p data-i18n="contact_sub">Punya proyek, riset, atau peluang magang? Saya senang mendengarnya — isi form di samping atau hubungi lewat sosial media.</p>
+      <div class="social-row">
+        <a href="https://www.instagram.com/zakydextradaufa/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/zaky-dextra-daufa/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <form id="contact-form" data-aos="fade-left">
+      <div class="field">
+        <label for="name" data-i18n="form_name">Nama</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      <div class="field">
+        <label for="email" data-i18n="form_email">Email</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="field">
+        <label for="message" data-i18n="form_message">Pesan</label>
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary" data-i18n="form_send" style="align-self:flex-start">Kirim Pesan</button>
+      <div id="form-notif" class="notif" role="alert" aria-live="polite"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p data-i18n="footer_text">© 2026 Zaky Dextra Daufa. Dibangun dengan HTML, CSS &amp; JavaScript.</p>
+    <p>Dextra hamba Allah <span class="cursor" style="width:6px;height:12px"></span></p>
+  </div>
+</footer>
+
+<button class="float-btn" id="musicToggle" aria-label="Putar/jeda musik"><i class="fa-solid fa-music"></i></button>
+<button class="float-btn" id="backToTop" aria-label="Kembali ke atas"><i class="fa-solid fa-arrow-up"></i></button>
+<audio id="bgMusic" loop preload="none">
+  <source src="audio/music.mp3" type="audio/mpeg" />
+</audio>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  AOS.init({ duration: 700, once: true, disable: window.matchMedia('(prefers-reduced-motion: reduce)').matches });
+
+  /* Mode toggle */
+  const modeToggle = document.getElementById('modeToggle');
+  modeToggle.addEventListener('click', () => {
+    document.body.classList.toggle('light-mode');
+    const light = document.body.classList.contains('light-mode');
+    modeToggle.innerHTML = light ? '<i class="fa-solid fa-sun"></i>' : '<i class="fa-solid fa-moon"></i>';
+  });
+
+  /* Burger */
+  const nav = document.getElementById('siteNav');
+  document.getElementById('burgerBtn').addEventListener('click', () => nav.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => nav.classList.remove('open')));
+
+  /* Back to top + shadow */
+  const backToTop = document.getElementById('backToTop');
+  window.addEventListener('scroll', () => {
+    backToTop.classList.toggle('show', window.scrollY > 400);
+  });
+  backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* Music toggle */
+  const bgMusic = document.getElementById('bgMusic');
+  const musicToggle = document.getElementById('musicToggle');
+  let playing = false;
+  musicToggle.addEventListener('click', () => {
+    if (playing) { bgMusic.pause(); } else { bgMusic.play().catch(()=>{}); }
+    playing = !playing;
+    musicToggle.innerHTML = playing ? '<i class="fa-solid fa-volume-high"></i>' : '<i class="fa-solid fa-music"></i>';
+  });
+
+  /* EmailJS */
+  (function () { emailjs.init('KHG4moKLHgmX4915V'); })();
+  const form = document.getElementById('contact-form');
+  const notif = document.getElementById('form-notif');
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    notif.textContent = '';
+    notif.classList.remove('error');
+    emailjs.sendForm('service_hpptnc5', 'template_01j9sme', form)
+      .then(() => { notif.textContent = translations[currentLang].form_ok; form.reset(); })
+      .catch(() => { notif.textContent = translations[currentLang].form_err; notif.classList.add('error'); });
+  });
+
+  /* i18n */
+  const translations = {
+    id: {
+      nav_about: 'Tentang', nav_services: 'Layanan', nav_work: 'Proyek', nav_contact: 'Kontak',
+      hero_cta_work: 'Lihat Proyek', hero_cta_contact: 'Hubungi Saya', status_chip: 'Tersedia untuk kolaborasi',
+      about_eyebrow: 'Tentang', about_title: 'Kenalan lebih dekat',
+      about_p1: 'Saya Zaky Dextra Daufa, mahasiswa Sistem Informasi di UPN "Veteran" Jawa Timur dengan minat pada pengembangan web dan riset pengalaman pengguna (UX). Bagi saya, sistem yang baik lahir dari pertemuan antara kode yang rapi dan pemahaman mendalam terhadap penggunanya.',
+      about_p2: 'Mulai dari merancang antarmuka, membangun backend, hingga menerjemahkan data menjadi keputusan — saat ini saya aktif mengerjakan proyek kuliah, riset, dan magang yang mempertemukan ketiga hal tersebut. Terbuka untuk diskusi, kolaborasi, maupun peluang magang.',
+      badge_1: 'UI/UX Design', badge_2: 'Web Development', badge_3: 'Data Analysis',
+      services_eyebrow: 'Layanan', services_title: 'Yang bisa saya bantu',
+      services_sub: 'Kombinasi kemampuan teknis dan riset yang saya kembangkan lewat kuliah, proyek kelompok, dan magang.',
+      service_1_title: 'Pengembangan Web', service_1_desc: 'Membangun aplikasi web dari front-end hingga back-end menggunakan HTML, CSS, JavaScript, PHP, Laravel, dan MySQL.',
+      service_2_title: 'Desain & Evaluasi UI/UX', service_2_desc: 'Merancang antarmuka yang berpusat pada pengguna dan mengevaluasinya melalui metode User-Centered Design serta UEQ.',
+      service_3_title: 'Analisis & Visualisasi Data', service_3_desc: 'Mengolah data menjadi wawasan lewat Python, Scikit-learn, dan dashboard interaktif di Tableau.',
+      service_4_title: 'Riset & Dokumentasi Teknis', service_4_desc: 'Menyusun laporan riset dan dokumentasi teknis yang terstruktur, termasuk kajian pustaka bereferensi jurnal SINTA.',
+      work_eyebrow: 'Proyek', work_title: 'Proyek terpilih', work_sub: 'Sebagian proyek akademik dan riset yang pernah saya kerjakan, dari sistem informasi sampai riset UX.',
+      proj_1_title: 'Sistem Informasi Manajemen Ekstrakurikuler', proj_1_desc: 'Laporan praktik kerja lapangan (PKL) di SMKN 1 Surabaya — sistem berbasis web untuk mengelola kegiatan ekstrakurikuler sekolah.',
+      proj_2_title: 'Prediksi Customer Churn Layanan Pesan-Antar', proj_2_desc: 'Proyek kelompok mata kuliah CRM — membangun model prediksi pelanggan berhenti berlangganan dan mempresentasikannya dalam 13 slide.',
+      proj_3_title: 'Evaluasi UI/UX Aplikasi Aqua Monitor', proj_3_desc: 'Evaluasi pengalaman pengguna aplikasi pemantau kualitas air menggunakan metodologi User-Centered Design dan User Experience Questionnaire (UEQ).',
+      proj_4_title: 'Redesain UI Website Desa Gembongan', proj_4_desc: 'Riset redesain antarmuka website desa dengan metode Design Thinking, membandingkan skor UEQ sebelum dan sesudah pada enam dimensi.',
+      proj_5_title: 'Laporan Visualisasi Data', proj_5_desc: 'Laporan terstruktur berbasis SCR Framework dengan dashboard interaktif menggunakan Tableau Public.',
+      status_done: 'Selesai', status_sitasi: 'Dipresentasikan di SITASI 2026',
+      contact_eyebrow: 'Kontak', contact_title: 'Mari terhubung',
+      contact_sub: 'Punya proyek, riset, atau peluang magang? Saya senang mendengarnya — isi form di samping atau hubungi lewat sosial media.',
+      form_name: 'Nama', form_email: 'Email', form_message: 'Pesan', form_send: 'Kirim Pesan',
+      form_ok: 'Pesan berhasil dikirim!', form_err: 'Gagal mengirim pesan. Coba lagi nanti.',
+      footer_text: '© 2026 Zaky Dextra Daufa. ',
+      term: [
+        { p: 'whoami' },
+        { o: 'Zaky Dextra Daufa' },
+        { r: 'Mahasiswa Sistem Informasi — UPN "Veteran" Jawa Timur' },
+        { p: 'cat status.txt' },
+        { s: '● Terbuka untuk kolaborasi, riset & peluang magang' }
+      ]
+    },
+    en: {
+      nav_about: 'About', nav_services: 'Services', nav_work: 'Projects', nav_contact: 'Contact',
+      hero_cta_work: 'View Projects', hero_cta_contact: 'Contact Me', status_chip: 'Open to collaboration',
+      about_eyebrow: 'About', about_title: 'A bit more about me',
+      about_p1: 'I\'m Zaky Dextra Daufa, an Information Systems student at UPN "Veteran" Jawa Timur with a focus on web development and user experience research. I believe good systems come from the intersection of clean code and a real understanding of the people who use them.',
+      about_p2: 'From interface design and backend development to turning data into decisions — I\'m currently working on coursework, research, and internship projects that bring these together. Open to discussions, collaboration, and internship opportunities.',
+      badge_1: 'UI/UX Design', badge_2: 'Web Development', badge_3: 'Data Analysis',
+      services_eyebrow: 'Services', services_title: 'What I can help with',
+      services_sub: 'A mix of technical and research skills built through coursework, group projects, and internships.',
+      service_1_title: 'Web Development', service_1_desc: 'Building web applications end-to-end with HTML, CSS, JavaScript, PHP, Laravel, and MySQL.',
+      service_2_title: 'UI/UX Design & Evaluation', service_2_desc: 'Designing user-centered interfaces and evaluating them with User-Centered Design methods and the UEQ.',
+      service_3_title: 'Data Analysis & Visualization', service_3_desc: 'Turning data into insight with Python, Scikit-learn, and interactive Tableau dashboards.',
+      service_4_title: 'Research & Technical Documentation', service_4_desc: 'Structuring research reports and technical documentation, including SINTA-indexed literature reviews.',
+      work_eyebrow: 'Projects', work_title: 'Selected projects', work_sub: 'A selection of academic and research projects I\'ve worked on, from information systems to UX research.',
+      proj_1_title: 'Extracurricular Management Information System', proj_1_desc: 'Internship (PKL) report at SMKN 1 Surabaya — a web-based system for managing school extracurricular activities.',
+      proj_2_title: 'Food Delivery Customer Churn Prediction', proj_2_desc: 'CRM coursework group project — building a churn prediction model for a food delivery service, presented in a 13-slide deck.',
+      proj_3_title: 'Aqua Monitor App UI/UX Evaluation', proj_3_desc: 'UX evaluation of a water-quality monitoring app using User-Centered Design methodology and the User Experience Questionnaire (UEQ).',
+      proj_4_title: 'Desa Gembongan Website UI Redesign', proj_4_desc: 'Research on redesigning a village website interface using Design Thinking, comparing UEQ scores across six dimensions before and after.',
+      proj_5_title: 'Data Visualization Report', proj_5_desc: 'A structured report built around the SCR Framework, with interactive dashboards in Tableau Public.',
+      status_done: 'Completed', status_sitasi: 'Presented at SITASI 2026',
+      contact_eyebrow: 'Contact', contact_title: "Let's connect",
+      contact_sub: 'Have a project, research idea, or internship opportunity? I\'d love to hear about it — fill out the form or reach out on social media.',
+      form_name: 'Name', form_email: 'Email', form_message: 'Message', form_send: 'Send Message',
+      form_ok: 'Message sent successfully!', form_err: 'Failed to send. Please try again later.',
+      footer_text: '© 2026 Zaky Dextra Daufa. ',
+      term: [
+        { p: 'whoami' },
+        { o: 'Zaky Dextra Daufa' },
+        { r: 'Information Systems Student — UPN "Veteran" Jawa Timur' },
+        { p: 'cat status.txt' },
+        { s: '● Open to collaboration, research & internship opportunities' }
+      ]
+    }
+  };
+
+  const langToggle = document.getElementById('langToggle');
+  let currentLang = 'id';
+
+  function applyLang(lang) {
+    currentLang = lang;
+    langToggle.textContent = lang.toUpperCase();
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      const key = el.getAttribute('data-i18n');
+      if (translations[lang][key] !== undefined) el.innerHTML = translations[lang][key];
+    });
+    renderTerminal(lang, true);
+  }
+  langToggle.addEventListener('click', () => applyLang(currentLang === 'id' ? 'en' : 'id'));
+
+  /* Terminal typewriter (runs once per language switch) */
+  const termBody = document.getElementById('termBody');
+  let typing = false;
+  function renderTerminal(lang, animate) {
+    if (typing) return;
+    const lines = translations[lang].term;
+    termBody.innerHTML = '';
+    if (!animate || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      lines.forEach(line => termBody.appendChild(buildLine(line, true)));
+      appendCursorLine();
+      return;
+    }
+    typing = true;
+    let i = 0;
+    function next() {
+      if (i >= lines.length) { typing = false; appendCursorLine(); return; }
+      const el = buildLine(lines[i], false);
+      termBody.appendChild(el);
+      typeText(el.querySelector('.type-target'), el.dataset.full, () => { i++; setTimeout(next, 220); });
+    }
+    next();
+  }
+  function buildLine(line, instant) {
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    if (line.p) {
+      div.innerHTML = '<span class="term-prompt">$</span> <span class="type-target"></span>';
+      div.dataset.full = line.p;
+    } else if (line.o) {
+      div.className = 'term-out';
+      div.innerHTML = '<span class="type-target"></span>';
+      div.dataset.full = line.o;
+    } else if (line.r) {
+      div.className = 'term-role';
+      div.innerHTML = '<span class="type-target"></span>';
+      div.dataset.full = line.r;
+    } else if (line.s) {
+      div.className = 'term-status';
+      div.innerHTML = '<span class="type-target"></span>';
+      div.dataset.full = line.s;
+    }
+    if (instant) div.querySelector('.type-target').textContent = div.dataset.full;
+    return div;
+  }
+  function typeText(target, text, done) {
+    let i = 0;
+    const speed = 22;
+    (function tick() {
+      if (i <= text.length) {
+        target.textContent = text.slice(0, i);
+        i++;
+        setTimeout(tick, speed);
+      } else { done(); }
+    })();
+  }
+  function appendCursorLine() {
+    const div = document.createElement('div');
+    div.className = 'term-line';
+    div.innerHTML = '<span class="term-prompt">$</span> <span class="cursor"></span>';
+    termBody.appendChild(div);
+  }
+
+  applyLang('id');
+</script>
+</body>
+</html>
